@@ -312,7 +312,15 @@ def main() -> None:
 
         app.add_middleware(
             CORSMiddleware,
-            allow_origins=["*"],
+            allow_origins=[
+                "http://127.0.0.1:10898",
+                "http://localhost:10898",
+                "http://127.0.0.1:10899",
+                "http://localhost:10899",
+                "tauri://localhost",
+                "http://tauri.localhost",
+                "https://tauri.localhost",
+            ],
             allow_credentials=True,
             allow_methods=["*"],
             allow_headers=["*"],

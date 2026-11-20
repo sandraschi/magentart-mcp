@@ -9,7 +9,6 @@ from __future__ import annotations
 import sys
 import time
 from pathlib import Path
-from typing import Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,7 +23,14 @@ app = FastAPI(title="Magenta RT Webapp API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:10898",
+        "http://localhost:10898",
+        "tauri://localhost",
+        "http://tauri.localhost",
+        "https://tauri.localhost",
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -39,16 +45,16 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 class GenerateRequest(BaseModel):
     prompt: str
     duration_seconds: float = 8.0
-    output_filename: Optional[str] = None
-    temperature: Optional[float] = None
-    guidance_weight: Optional[float] = None
+    output_filename: str | None = None
+    temperature: float | None = None
+    guidance_weight: float | None = None
 
 
 class BlendRequest(BaseModel):
     prompts: list[str]
-    weights: Optional[list[float]] = None
+    weights: list[float] | None = None
     duration_seconds: float = 8.0
-    output_filename: Optional[str] = None
+    output_filename: str | None = None
 
 
 # ── routes ────────────────────────────────────────────────────────────────────
@@ -182,4 +188,4 @@ async def list_tools():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=10899, reload=False)
+    uvicorn.run(app, host="127.0.0.1", port=10899, reload=False)
